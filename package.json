@@ -11,6 +11,9 @@
     "node": ">=24 <25"
   },
   "scripts": {
+    "backup": "node --import tsx scripts/backup.ts",
+    "local": "node --import tsx scripts/local.ts",
+    "test:recovery": "node --import tsx scripts/rehearse-recovery.ts",
     "setup:secret": "node --env-file-if-exists=.env scripts/setup-secret.mjs",
     "preauth:recover-owner": "npm run prepare:workspace",
     "auth:recover-owner": "node --env-file-if-exists=.env --import tsx scripts/recover-owner.ts",

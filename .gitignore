@@ -9,6 +9,9 @@ test-results/
 *.log
 data/
 backups/
+*.dump
+*.backup
+*.pgpass
 apps/api/src/generated/
 .DS_Store
 *.tsbuildinfo
