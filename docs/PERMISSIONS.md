@@ -91,7 +91,7 @@ Mutations reauthorize actor/session under the existing singleton before the oper
 
 ## Reporting policy and remaining release administration
 
-Phase 7 business reports/exports enforce the explicit named permissions and projections below. The earlier speculative matrix does not grant manager CPF, cashier historical cash, manager review/corrections or production financial reporting. Backup administration and installation/pilot acceptance remain pending. Existing identity and registry policies above remain authoritative.
+Phase 7 business reports/exports enforce the explicit named permissions and projections below. The earlier speculative matrix does not grant manager CPF, cashier historical cash, manager review/corrections or production financial reporting. Phase 8 backup administration is privileged host/DB maintenance as described below; human installation/pilot acceptance remains separate. Existing identity and registry policies above remain authoritative.
 
 ## Session/setup controls implemented
 
@@ -112,3 +112,7 @@ Persistent login budgets are eight attempts per normalized identifier and sixty 
 | reports.export    | Explicit bounded CSV           | No                    | No      | No         |
 
 Single-customer report export additionally requires customers.export. General reports omit customer PII, private notes and collector details. PRODUCTION has production, permitted waste and inventory projections, no financial/customer/cost fields or counts; its filter lookup exposes identity only. MANAGER's explicit reporting grants do not broaden accounts/private-customer/bulk-export rights. Existing CASHIER payment/current-session views remain unchanged. Every endpoint and source uses backend authorization. Routine reads recheck within a short read-only snapshot; a role change appears on the next read. Exports reauthorize again before safe audit/delivery.
+
+## Phase 8 host administration boundary
+
+Backup/restore/local-process commands are explicit privileged OS/DB maintenance, authorized by the owner and restricted by private filesystem/credential custody. They are not exposed through HTTP or assigned to cashier/manager/production buttons; app OWNER does not itself confer host/database administration. No existing named business permission/projection changes. The source app role has no SUPERUSER/CREATEDB/CREATEROLE; isolated restore uses separate maintenance credentials and an existing dedicated non-admin login owner. Restored sessions are revoked under the security lock and audited; passwords/setup closure are preserved. No public recovery/force-overwrite endpoint or hidden account exists. See the Phase 8 runbooks.

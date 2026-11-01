@@ -1,0 +1,23 @@
+# Proposed backup policy — pending owner approval
+
+These are initial proposals, not an agreed legal retention rule or achieved store RPO/RTO.
+
+| Decision                | Proposal pending approval                                                                                                                                                                                                       |
+| ----------------------- | ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| Responsible person      | Owner designates one trained operator and a substitute; no invented person is assigned                                                                                                                                          |
+| Frequency               | Daily after ordinary work/closing, plus explicit pre-update/migration and important maintenance backup                                                                                                                          |
+| Retention               | Latest 14 successful copies plus latest representative in four UTC weeks; with one copy/day this approximates 14 daily + four weekly copies. Multiple daily copies consume the latest-count window                              |
+| Proposed recovery point | At most one operating day lost if daily creation and separate-device copying actually succeed; no WAL/PITR or continuous backup                                                                                                 |
+| Proposed recovery time  | Two-hour planning target, dependent on hardware, media, credentials, installation and trained operator. Not promised or established by synthetic timings                                                                        |
+| Destination             | Owner-approved private local directory outside app/web paths; final physical device/path remains unapproved                                                                                                                     |
+| Separate-device copy    | After verified COMPLETE result, safely copy the whole backup-UUID directory to a controlled separate device, verify SHA-256 again, label date/ID and keep detached/secured. Owner chooses established device encryption/custody |
+| Failure handling        | Check backup status and scheduler result after every expected run; investigate missing/FAILED/INCOMPLETE/INVALID result immediately, preserve last good copy and make a verified replacement                                    |
+| Rehearsal               | Before important upgrades and periodically on isolated hardware/DB with current trusted tools, credentials and operational reconciliation                                                                                       |
+
+Current archives are **unencrypted**. OS ACLs and device custody are required; a separate device should use an established owner-managed protection scheme. Encryption/key management is not implemented by this project. Do not put the only credential/decryption material beside its archive or lose the only independently held recovery material.
+
+Same-disk copies do not protect against disk loss. Logical pg_dump is not point-in-time recovery; later transactions are absent. A scheduled job does not execute while the computer is off and may be delayed by sleep; a catch-up run can occur only after the host wakes/starts. Task installation alone is not evidence of successful backup, available space or restore. Scheduling is documented, **not installed or executed** by this checkpoint.
+
+Backup retention is distinct from audit/financial retention and active-customer anonymization. Old archives may contain earlier identifying fields, free text, password hashes and session digests. Do not rewrite historical archives silently; restrict access, approve expiry/disposal and review restored anonymization/request handling before reopening a recovered service. Browser downloads and older external exports also need owner custody/retention. This policy does not establish legal compliance.
+
+Observed synthetic backup/restore/restart times belong in RESTORE_REHEARSAL.md. They exclude procurement, reinstall, operator response, real-volume copying, media loss and incident diagnosis. No production data, store-sized performance, physical disconnected shift or backup-device failure rehearsal is claimed. Phase 9 must approve people, capacity, media, schedule, retention, response procedure and a human recovery exercise.
