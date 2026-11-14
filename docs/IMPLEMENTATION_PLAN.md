@@ -38,3 +38,7 @@ Phase 7 extends the verified Phase 6 baseline with additive reporting indexes, n
 ## Phase 8 continuation boundary
 
 Phase 8 adds real PostgreSQL backup clients/CLI, manifests/integrity/private staging/history/retention, guarded new-database restoration with session revocation, synthetic recovery/app/owned-cluster restart/external-request-blocked verification, native installation/update/runbooks and a support matrix. Current actual gate/results are in PROGRESS.md and RESTORE_REHEARSAL.md; earlier Phase 8-pending statements are historical checkpoint context. No migration or business module was added. Stop at this verification checkpoint. Phase 9 must approve policies/capacity/device custody/schedule, perform a realistic human store day/offline/recovery pilot and record acceptance; it is not automatically complete from automated tests.
+
+## Phase 9 continuation boundary
+
+The synthetic continuous-shift browser scenario, Portuguese [operator guide](PILOT_OPERATOR_GUIDE.pt-BR.md), and separate [human acceptance checklist](PILOT_ACCEPTANCE.pt-BR.md) define the pilot. This phase uses a new isolated training database; setup and operator execution are distinct from automated test data and the preserved installations. The actual evidence is in PROGRESS.md. Owner policy/custody approval, human store-day, physical offline and operator recovery exercises still require participants and an explicit decision. No real-data go-live, deployment or automatic scheduling follows from preparation.

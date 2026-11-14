@@ -1,6 +1,6 @@
 # Painel e relatórios — guia de operação
 
-Use somente o ambiente de testes indicado em MANUAL_TESTING.pt-BR.md. O sistema ainda depende de restauração verificada, instalação endurecida e piloto humano antes de operação real.
+Para o piloto, use a instalação isolada indicada no [roteiro de turno](PILOT_OPERATOR_GUIDE.pt-BR.md). A restauração técnica foi ensaiada com dados sintéticos; o aceite humano antes da operação real continua pendente.
 
 O proprietário abre **Visão geral** para ver entregas, pagamentos, reembolsos e recebimentos líquidos. São grandezas diferentes: um Pix de retirada futura já recebido não significa entrega; um reembolso hoje pode ser de venda antiga. Recebimentos líquidos não são lucro nem confirmação bancária. Clique no cartão para abrir sua fonte filtrada. Alertas de estoque/pedidos/caixa são atuais, mesmo ao consultar um período anterior. Proximidade de validade só aparece quando você escolhe a janela; não há limite inventado de estoque baixo.
 

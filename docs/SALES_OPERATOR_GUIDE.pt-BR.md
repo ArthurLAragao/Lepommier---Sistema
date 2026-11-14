@@ -1,8 +1,8 @@
-> Atualização da Fase 6: suprimentos, sangrias, despesas, fechamento contado, revisão e estorno vinculado de movimentação estão disponíveis conforme as permissões. Consulte [o guia de caixa](CASH_OPERATOR_GUIDE.pt-BR.md). Os controles de acesso e os fluxos de vendas abaixo continuam válidos, com o caixa descrito no guia atual. Relatórios gerais, contabilidade e conciliação bancária continuam pendentes.
+> Consulte o [guia de caixa](CASH_OPERATOR_GUIDE.pt-BR.md) e o [roteiro de turno](PILOT_OPERATOR_GUIDE.pt-BR.md) para praticar vendas, retiradas e fechamento juntos. Há relatórios operacionais; não há contabilidade ou conciliação bancária.
 
 # Vendas e pedidos — guia de conferência da Fase 5
 
-Esta versão permite conferir vendas, pedidos e retiradas locais. Ainda não é uma liberação para operação diária: relatórios completos, restauração e piloto humano estão pendentes. O fechamento contado está disponível no módulo Caixa. Não há integração bancária, envio de WhatsApp, entrega da loja ou documento fiscal. Cadastre somente dados autorizados; os testes automáticos usam dados fictícios isolados.
+Esta versão permite conferir vendas, pedidos e retiradas locais. Ainda não é uma liberação para operação diária: o aceite humano está pendente. O fechamento contado está disponível no módulo Caixa. Não há integração bancária, envio de WhatsApp, entrega da loja ou documento fiscal. No piloto, use somente dados fictícios isolados.
 
 ## Antes de receber pagamentos
 

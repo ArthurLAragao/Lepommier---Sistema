@@ -1,6 +1,8 @@
 # Known limitations
 
-**Phases 0–7 operational modules are preserved; Phase 8 adds privileged local backup/recovery and native operations tooling. Phase 8's synthetic technical gate passed; see PROGRESS.md and RESTORE_REHEARSAL.md for executed scope. This is not an operational store release. Phase 9 human acceptance remains pending.**
+**Phase 9 has an isolated training installation and a human pilot checklist. The application remains limited to testing and training pending human acceptance. See PROGRESS.md and RESTORE_REHEARSAL.md for technical evidence.**
+
+An operator still needs to follow the Portuguese guide independently. Record assistive-technology results, physical network disconnection and recovery using approved separate media. The owner still needs to approve the backup policy, payment and stock procedures, data custody and release scope. Training data must stay separate from store data.
 
 - Operational dashboards/reports are implemented. Promotional sending remains unavailable. Synthetic backup/restore evidence is recorded separately; human pilot remains pending. Operational cash opening/movements/counted closing/review/reconciliation are implemented; this is not full accounting or bank/provider settlement reconciliation. Real customer purchase/payment/refund history is queried separately; no invented metrics or debt panel.
 - Schema includes necessary registry, inventory/production and restrictive order/payment/refund/cash-foundation tables. No speculative ingredient tables, public registration, cloud authentication, email dependency, WhatsApp integration or default administrator.
@@ -24,7 +26,7 @@
 - Two existing non-fatal upstream Zod optimization-comment warnings remain in the frontend build. Dependency audit covers known advisories at install time and is not a security guarantee or penetration test.
 - Cream/green colors and the text wordmark are provisional. Remote mobile, cloud sync, fiscal/bank integration, store delivery, ingredient costing and messaging are not included.
 
-See PROGRESS.md for executed evidence and TEST_MATRIX.md for remaining release scenarios. Stop at the Phase 8 checkpoint before the Phase 9 human pilot. Do not use this build for daily store operations.
+See PROGRESS.md for executed evidence and TEST_MATRIX.md for remaining release scenarios. Use the isolated training installation for the Phase 9 pilot. Daily store operations remain outside the approved scope.
 
 Phase 5 financial confirmation is manual: no payment-provider/bank execution or verification, card data collection, automatic WhatsApp, delivery, partial payments/refunds, split tender, deposits, installments or store credit. A successful DB transaction does not physically charge/refund money; external payment followed by failed/uncertain recording requires review, never automatic recollection. Zero-total completion is rejected; no authorized no-charge path yet. Confirmed order amendments use cancellation/recreation. No fiscal document issuance; detail receipt is non-fiscal. PRODUCTION has no order/payment/customer access. Browser pending command keys are memory-only and do not survive reload.
 

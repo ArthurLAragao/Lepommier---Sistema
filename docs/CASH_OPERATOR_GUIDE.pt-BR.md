@@ -1,6 +1,6 @@
 # Caixa — guia do operador da Fase 6
 
-O módulo controla dinheiro da gaveta e registra os recebimentos informados pelos funcionários. Não consulta banco/maquininha, executa pagamento/devolução, emite documento fiscal ou substitui contabilidade. Relatórios completos, restauração e piloto humano continuam pendentes. Não use os ambientes de conferência com dados reais.
+O módulo controla dinheiro da gaveta e registra os recebimentos informados pelos funcionários. Não consulta banco/maquininha, executa pagamento/devolução, emite documento fiscal ou substitui contabilidade. Para conferir fechamento e [relatórios](REPORTING_OPERATOR_GUIDE.pt-BR.md) juntos, siga o [turno de treinamento](PILOT_OPERATOR_GUIDE.pt-BR.md). O aceite humano continua pendente; use dados fictícios.
 
 ## Abrir e conferir
 

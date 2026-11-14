@@ -1,4 +1,26 @@
-# Phase 8 checkpoint - acceptance gate passed
+# Phase 9 preparation checkpoint
+
+**14 November 2026. Human acceptance and store release are pending.** The [Portuguese training guide](PILOT_OPERATOR_GUIDE.pt-BR.md) and [acceptance checklist](PILOT_ACCEPTANCE.pt-BR.md) are ready. Phase 8's technical acceptance remains recorded below.
+
+The new continuous 1366×768 store-day scenario combines production, ready-made receipt, stock loss, anonymous sale with change, reserved pickup with payment at handover, paid cancellation and original-method refund, lost checkout response, and a counted cash close. Expected synthetic results are three delivered orders, R$73.50 in delivered sales, R$86.00 recorded receipts, R$12.50 refunded, R$130.00 expected physical cash and R$129.50 counted. Inventory reconciles to six produced items and four purchased items, with zero reservations.
+
+The scenario exposed focus loss when Escape closed a React-managed native dialog. The shared modal now closes before removal so the browser can restore focus. The test checks native required-field feedback for an unexplained cash difference. Desktop review also caught outdated help text about cash closing and incorrect singular Portuguese dashboard copy; both were corrected. Screenshots use synthetic records and stay outside Git.
+
+The separate PostgreSQL 17.11 exercise installation at `http://127.0.0.1:3338/` uses `le_pommier_phase9_pilot` on loopback port 55440 with its own data directory. Its launcher stopped and restarted the owned app and cluster cleanly. Page, readiness, setup state, CSP and local assets were verified. It started empty with first-owner setup available and no default credentials. See [MANUAL_TESTING.pt-BR.md](MANUAL_TESTING.pt-BR.md) for the private key location and start/stop commands. Older previews were offline at inspection and their databases were left alone. No dependency or migration was added; all eight migration files, the Prisma schema and lockfile are preserved.
+
+| Executed check                                                            | Result                                                                                                                                |
+| ------------------------------------------------------------------------- | ------------------------------------------------------------------------------------------------------------------------------------- |
+| `npm run db:generate`, `db:validate`, `typecheck`, `lint`, `format:check` | Passed using Node 24.22.1                                                                                                             |
+| `npm test`                                                                | **140 passed**                                                                                                                        |
+| `npm run db:migrate:test`, Prisma `migrate status` and `migrate diff`     | All eight migrations applied on a fresh isolated database, status current, diff empty                                                 |
+| `npm run test:integration`, including populated upgrade paths             | **238 passed** using isolated PostgreSQL                                                                                              |
+| `npm run build` and `npm run test:e2e` against production assets in Edge  | **96 passed**, including all 95 earlier cases and the continuous shift. Axe reported zero violations in the selected dashboard rules. |
+
+The owned recovery rehearsal ran again using actual `pg_dump` and `pg_restore`. All 25 stable table fingerprints matched. The browser observed 64 local requests and zero app requests to external destinations. Restart checks passed for login, permanent setup closure, cash and reports. The 3,278 ms backup-and-restore observation applies only to that small synthetic sample. The build still reports its known bundle-size and Zod comment warnings. Docker, TLS, LAN and physical disconnection were outside this run.
+
+Next, an operator follows the guide independently and records keyboard/assistive-technology results. Physical disconnection, restore using approved separate media, and the owner's decisions on release scope, backup custody and store procedures remain open.
+
+## Phase 8 checkpoint - acceptance gate passed
 
 Checkpoint: **1 November 2026**. **Phases 0-8 are implemented within their documented scope and Phase 8's synthetic technical acceptance gate passed. Phase 9 human/operator/store pilot remains pending. This is not an operational store release.** No owner approval of backup schedule/retention/device/RPO/RTO, encrypted/offsite backup, Docker/TLS/LAN or real-data recovery is implied.
 

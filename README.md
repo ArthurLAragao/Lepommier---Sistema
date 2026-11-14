@@ -8,6 +8,8 @@ An incremental, local-first implementation of the supplied Le Pommier brief. Int
 
 ## Start here
 
+**Phase 9 training:** follow the [Portuguese store-day guide](docs/PILOT_OPERATOR_GUIDE.pt-BR.md) and [human acceptance checklist](docs/PILOT_ACCEPTANCE.pt-BR.md). Use only the isolated training installation, [documented separately for this workstation](docs/MANUAL_TESTING.pt-BR.md). Passing automated checks does not authorize real store use.
+
 **On this existing workstation, use [MANUAL_TESTING.pt-BR.md](docs/MANUAL_TESTING.pt-BR.md). The root .env belongs to the preserved Phase 4 database; do not run the current build/migrations against it using these generic fresh-install instructions.** For a new supported native installation, use [INSTALLATION_UPDATE.pt-BR.md](docs/INSTALLATION_UPDATE.pt-BR.md).
 
 1. Use Node.js 24 LTS and a local PostgreSQL instance. Development/test Compose is optional when Docker is already available; Docker has not been verified on this host. Initial dependency installation requires internet.

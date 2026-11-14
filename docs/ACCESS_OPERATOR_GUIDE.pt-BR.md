@@ -1,14 +1,14 @@
-> Atualização da Fase 6: suprimentos, sangrias, despesas, fechamento contado, revisão e estorno vinculado de movimentação estão disponíveis conforme as permissões. Consulte [o guia de caixa](CASH_OPERATOR_GUIDE.pt-BR.md). Os controles de acesso e os fluxos de vendas abaixo continuam válidos, com o caixa descrito no guia atual. Relatórios gerais, contabilidade e conciliação bancária continuam pendentes.
+> Para o treinamento da Fase 9, siga o [roteiro de turno](PILOT_OPERATOR_GUIDE.pt-BR.md) na instalação isolada indicada. Caixa e relatórios operacionais estão disponíveis conforme o perfil; não há contabilidade ou conciliação bancária.
 
 # Acesso local e administração da equipe
 
-Este guia cobre acesso e contas. Clientes/catálogo e produção/estoque têm guias próprios. Vendas, pedidos e pagamentos manuais estão em SALES_OPERATOR_GUIDE.pt-BR.md; o controle operacional de caixa, movimentos e fechamento contado está em CASH_OPERATOR_GUIDE.pt-BR.md. Não use esta versão como sistema completo de operação da loja. **Neste computador, siga MANUAL_TESTING.pt-BR.md para iniciar os ambientes preservados das Fases 4/5 e a conferência separada da Fase 6; não execute o novo build contra o banco antigo sem migração/backup revisados.**
+Este guia cobre acesso e contas. Clientes/catálogo e produção/estoque têm guias próprios. Vendas, pedidos e pagamentos manuais estão em SALES_OPERATOR_GUIDE.pt-BR.md; o controle operacional de caixa, movimentos e fechamento contado está em CASH_OPERATOR_GUIDE.pt-BR.md. Não use esta versão para operação real antes do aceite humano. **Neste computador, siga [o guia dos ambientes locais](MANUAL_TESTING.pt-BR.md). Não execute o build atual contra o banco antigo.**
 
 ## Preparar o primeiro acesso
 
 1. O responsável técnico deve usar Node 24, instalar as dependências travadas, configurar o PostgreSQL local e guardar as credenciais do banco em `.env`, fora do Git. O banco deve estar em execução.
-2. Se estiver atualizando uma instalação, faça uma cópia verificável do banco pelo procedimento de manutenção existente. A ferramenta automática de backup/restauração ainda depende da Fase 8. Não apague registros, volumes ou migrações.
-3. Em banco novo dedicado, execute `npm run db:generate`, `npm run db:validate` e `npm run db:migrate`. As cinco migrações são aplicadas na ordem; as anteriores são preservadas. Para atualizar um banco existente, revise a migração e valide backup/restauração antes; o ambiente anterior deste computador permanece na Fase 4.
+2. Antes de atualizar uma instalação, siga o [guia de instalação e atualização](INSTALLATION_UPDATE.pt-BR.md) e valide backup e recuperação em outro banco. Não apague registros, volumes ou migrações.
+3. Em banco novo dedicado, execute a geração, validação e migração com a configuração privada daquele ambiente conforme o guia de instalação. As oito migrações são aplicadas na ordem. Nunca use a configuração do banco antigo para preparar uma base de treinamento.
 4. Execute `npm run setup:secret`. O comando cria uma chave aleatória no arquivo privado `data/installation-secret`, sem mostrar seu conteúdo. Um arquivo existente nunca é substituído. Se `INSTALLATION_SECRET_FILE` estiver configurado, esse será o local utilizado.
 5. Restrinja o acesso à pasta e ao arquivo à conta do Windows que instala/executa o sistema. O modo de arquivo solicitado pelo programa não substitui as permissões ACL do Windows. Não deixe a chave em pasta compartilhada, controle de versão, capturas de tela, histórico de comandos ou logs.
 6. Em uma instalação nova com banco devidamente migrado, inicie o aplicativo **depois** de criar a chave. Para desenvolvimento, `npm run dev` e `http://127.0.0.1:5173`. Para conferir os arquivos compilados, `npm run build`, `npm start` e `http://127.0.0.1:3333`. O ambiente anterior preservado deste computador usa o lançador específico de MANUAL_TESTING.pt-BR.md.
@@ -32,7 +32,7 @@ Após muitas tentativas, aguarde até 10 minutos. A proteção permite até oito
 
 ## Administrar a equipe
 
-Somente **Proprietário(a)** administra contas. Gerente, Caixa e Produção podem alterar a própria senha, mas não podem criar contas, alterar perfis ou consultar a auditoria. Os módulos implementados aparecem conforme as permissões; relatórios gerais continuam indisponíveis.
+Somente **Proprietário(a)** administra contas. Gerente, Caixa e Produção podem alterar a própria senha, mas não podem criar contas, alterar perfis ou consultar a auditoria. Os módulos aparecem conforme as [permissões](PERMISSIONS.md); relatórios respeitam os mesmos limites de acesso.
 
 Em **Configurações → Equipe e acessos**:
 
@@ -49,7 +49,7 @@ Se houver outro proprietário acessível, prefira a redefinição pela tela. Se 
 
 1. Confirmar a autorização e a identidade do proprietário fora do aplicativo.
 2. Parar todas as instâncias do aplicativo e impedir reinício durante a manutenção. Manter somente o PostgreSQL local em execução. O comando verifica a porta configurada, mas não descobre processos em outras portas.
-3. Fazer uma cópia verificável do banco e proteger essa cópia. A restauração automática ainda não está implementada; não improvise comandos de exclusão/reset.
+3. Fazer uma cópia verificável e protegê-la seguindo o [guia de backup e recuperação](BACKUP_RECOVERY_OPERATOR_GUIDE.pt-BR.md). A restauração administrativa só cria um banco isolado; não improvise comandos de exclusão/reset.
 4. Conferir `.env`, `DATABASE_URL`, `HOST` e `PORT` para a instalação correta; o banco deve ser local. Para manutenção, somente a opção de consulta `schema=public` é aceita na conexão; parâmetros que redirecionam host/porta ou outras opções são recusados. No diretório do projeto, executar `npm run auth:recover-owner -- --confirm-local-recovery`.
 5. No terminal interativo, informar usuário de um proprietário **já ativo**, motivo e nova senha. A senha não aparece na tela nem deve ser passada em argumento ou variável pública. O comando não cria uma conta, não reativa proprietários e não reabre a instalação.
 6. Conferir a mensagem de conclusão, reiniciar o aplicativo e entrar com a nova senha. A recuperação fica registrada como manutenção local, com referência à conta e revogação dos acessos anteriores.

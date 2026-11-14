@@ -1,6 +1,12 @@
-# Testing through Phase 8
+# Testing and pilot preparation
 
-Current executed gate: PROGRESS.md and RESTORE_REHEARSAL.md. Final Phase 8 evidence is 140 unit/API, 238 real PostgreSQL and 95 production-browser tests, plus restored-app/restart/external-blocking rehearsal. Earlier phase sections retain historical then-pending boundaries; the Phase 8 section and current checkpoint supersede them. Phase 9 human acceptance remains pending.
+See [PROGRESS.md](PROGRESS.md) for the current automated results and [RESTORE_REHEARSAL.md](RESTORE_REHEARSAL.md) for recovery evidence. Earlier sections record their original phase boundaries. Phase 9 human acceptance remains pending.
+
+## Phase 9 synthetic shift and human pilot
+
+The production-browser suite includes `e2e/06-store-day.spec.ts`. It uses only synthetic catalog, customer and stock data, checks one continuous shift at 1366×768, and compares session and dashboard totals against independent expected amounts. Run the full browser gate below for regression evidence. To isolate this scenario, run `npm run test:e2e -- e2e/06-store-day.spec.ts` against a new migrated `_test` database with the same test environment settings.
+
+Run the [Portuguese training shift](PILOT_OPERATOR_GUIDE.pt-BR.md) on the separate practice installation documented in [MANUAL_TESTING.pt-BR.md](MANUAL_TESTING.pt-BR.md). A nontechnical operator records observed outcomes privately using the [acceptance checklist](PILOT_ACCEPTANCE.pt-BR.md). Browser interception tests external traffic. Record physical disconnection and separate-device recovery independently during the human pilot.
 
 Use Node 24 LTS and `npm ci`. Generated Prisma/shared outputs are prepared by hooks and are not committed. Do not run tests against store data, reset existing databases or disable failing checks. Test credentials are synthetic random values; no default production password exists.
 

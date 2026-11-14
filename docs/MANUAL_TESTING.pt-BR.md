@@ -1,5 +1,26 @@
 # Acesso local neste computador — Fase 7
 
+## Turno de treinamento separado — Fase 9
+
+Use **[http://127.0.0.1:3338/](http://127.0.0.1:3338/)** para o [roteiro do piloto](PILOT_OPERATOR_GUIDE.pt-BR.md). Não é nenhuma das três instalações abaixo. Tem PostgreSQL 17.11 próprio, `127.0.0.1:55440`, banco `le_pommier_phase9_pilot` e oito migrações. O PostgreSQL compartilhado na porta 55438 não é necessário. Os dados de treinamento persistem em `work/phase9-pilot/postgres`, fora do repositório, e não foram copiados de outras instalações. Não cadastre dados pessoais, estoque ou pagamentos reais.
+
+Para preparar o primeiro proprietário, o instalador autorizado abre **em privado** `C:\Users\Ryzen\Documents\Codex\2026-10-17\si\work\phase9-pilot\installation-secret` no Bloco de Notas. Digite a chave no campo da tela **Preparar o acesso da loja**, escolha credenciais exclusivas de treinamento e conclua. Se aparecer login, a instalação já foi feita; use as credenciais escolhidas. Não exiba o arquivo `.env`, a chave ou credenciais em chat, Git ou captura. Não navegue alternando entre `127.0.0.1:3333` e `127.0.0.1:3338` no mesmo perfil: cookies não se isolam pela porta. Use um perfil de navegador exclusivo para treino.
+
+O lançador local desta máquina fica na pasta privada de trabalho. Abra PowerShell no diretório do repositório e use:
+
+```powershell
+$pommierNode = 'C:\Users\Ryzen\.cache\codex-runtimes\codex-primary-runtime\dependencies\node\bin\node.exe'
+$pommierPilot = 'C:\Users\Ryzen\Documents\Codex\2026-10-17\si\work\phase9-pilot.mjs'
+& $pommierNode $pommierPilot start
+& $pommierNode $pommierPilot status
+# Ao fim, para app e banco do treinamento, nessa ordem:
+& $pommierNode $pommierPilot stop
+```
+
+Nenhuma janela precisa ficar aberta, mas o computador deve permanecer ligado. Não execute `init` novamente para reiniciar; isso é uma instalação nova dedicada, não uma rotina de reset. Após praticar, registre o resultado no [checklist de aceite humano](PILOT_ACCEPTANCE.pt-BR.md). Preparar a base não preenche esse checklist.
+
+## Instalações preservadas — referência
+
 Atualização da Fase 8 em 01/11/2026: as três instalações existentes continuam preservadas e inicializadas. A conferência atual permanece na interface operacional da Fase 7; backup/recuperação da Fase 8 são comandos administrativos, sem novo módulo de negócio. O Node no caminho abaixo agora reporta **24.22.1**, no major 24 suportado; o relato anterior de 24.19.0 é histórico. Verifique `--version` ao iniciar. Estado final efetivamente executado: PROGRESS.md.
 
 Diretório do projeto: C:/Users/Ryzen/Documents/Codex/2026-10-17/si/outputs/le-pommier.
