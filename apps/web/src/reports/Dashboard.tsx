@@ -162,14 +162,20 @@ function OwnerDashboard({ current, today }: { current: CurrentUser; today: strin
               <h3>
                 <a href={reportHref('production', filters)}>Produção concluída no período</a>
               </h3>
-              <strong>{data.metrics.produced} unidades recebidas</strong>
+              <strong>
+                {data.metrics.produced}{' '}
+                {data.metrics.produced === '1' ? 'unidade recebida' : 'unidades recebidas'}
+              </strong>
               <p>Planos não concluídos não entram.</p>
             </Card>
             <Card>
               <h3>
                 <a href={reportHref('waste', filters)}>Descarte no período</a>
               </h3>
-              <strong>{data.metrics.wasted} unidades prontas</strong>
+              <strong>
+                {data.metrics.wasted}{' '}
+                {data.metrics.wasted === '1' ? 'unidade pronta' : 'unidades prontas'}
+              </strong>
               <p>Falta de rendimento de produção é separada.</p>
             </Card>
             <Card>
@@ -261,7 +267,10 @@ function OwnerDashboard({ current, today }: { current: CurrentUser; today: strin
                   <p>Escolha a janela de observação. Não há regra de proximidade presumida.</p>
                 ) : (
                   <>
-                    <strong>{BigInt(alert.count).toLocaleString('pt-BR')} ocorrências</strong>
+                    <strong>
+                      {BigInt(alert.count).toLocaleString('pt-BR')}{' '}
+                      {alert.count === '1' ? 'ocorrência' : 'ocorrências'}
+                    </strong>
                     <p>
                       <a
                         href={reportHref('alerts', {

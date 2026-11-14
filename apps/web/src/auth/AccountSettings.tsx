@@ -1,4 +1,11 @@
-import { useEffect, useRef, useState, type FormEvent, type ReactNode } from 'react';
+import {
+  useEffect,
+  useLayoutEffect,
+  useRef,
+  useState,
+  type FormEvent,
+  type ReactNode,
+} from 'react';
 import {
   accountListSchema,
   createAccountSchema,
@@ -25,8 +32,12 @@ export function Modal({
   onClose: () => void;
 }) {
   const ref = useRef<HTMLDialogElement>(null);
-  useEffect(() => {
-    ref.current?.showModal();
+  useLayoutEffect(() => {
+    const dialog = ref.current;
+    if (!dialog) return;
+    dialog.showModal();
+    // Close before React removes the dialog so the browser can restore focus.
+    return () => dialog.close();
   }, []);
   return (
     <dialog
@@ -37,7 +48,6 @@ export function Modal({
         event.preventDefault();
         onClose();
       }}
-      onClose={onClose}
     >
       <h2 id="account-dialog-title">{title}</h2>
       {children}

@@ -337,15 +337,14 @@ export default function App({
             <span className="topbar-divider" />
             <Dialog
               title="Sobre esta versão"
-              description="Esta é a base inicial do sistema Le Pommier, ainda em desenvolvimento."
+              description="Esta versão do Le Pommier está em avaliação para o piloto da loja."
               triggerLabel="Sobre esta versão"
               triggerIcon={<CircleHelp size={19} />}
             >
               <p>
-                Clientes, catálogo, produção e estoque de produtos prontos estão disponíveis
-                conforme seu perfil. Vendas, pedidos e pagamentos manuais também estão disponíveis;
-                caixa tem apenas abertura/vínculo, sem encerramento ou reconciliação. Não há dados
-                fictícios apresentados como registros reais.
+                Conforme seu perfil, você pode acessar cadastros, produção, estoque, vendas,
+                pedidos, caixa e relatórios. O caixa permite registrar movimentações, fechar com
+                contagem e revisar o fechamento. Pix e cartão são confirmados manualmente.
               </p>
               <p>
                 A identidade visual é provisória. A conexão local é verificada pelo aplicativo;
@@ -369,15 +368,6 @@ export default function App({
         <main id="main-content" tabIndex={-1}>
           <div className="page-heading">
             <div>
-              <p className="eyebrow">
-                {active === 'overview'
-                  ? 'CUIDADO EM CADA DETALHE'
-                  : active === 'customers' || active === 'products'
-                    ? 'CADASTROS DA LOJA'
-                    : active === 'settings'
-                      ? 'SUA INSTALAÇÃO'
-                      : 'EM DESENVOLVIMENTO'}
-              </p>
               <h1 ref={headingRef} tabIndex={-1}>
                 {currentModule.label}
               </h1>
