@@ -1,6 +1,8 @@
 > Current checkpoint: Phase 8 adds real local PostgreSQL backup/isolated recovery, native start/stop/status tooling and operational runbooks. See [PROGRESS](docs/PROGRESS.md) for the actual acceptance gate and [recovery guide](docs/BACKUP_RECOVERY_OPERATOR_GUIDE.pt-BR.md). Phase 9 human pilot remains pending; this is not an operational store release. Existing manual environments are preserved.
 
-# Le Pommier · local store management
+# Le Pommier · store management
+
+> **Hosted version (computer + phone):** see [DEPLOY_VERCEL.pt-BR.md](docs/DEPLOY_VERCEL.pt-BR.md) for Vercel + managed PostgreSQL, the brand redesign, and the initial customer import (`npm run customers:import`).
 
 An incremental, local-first implementation of the supplied Le Pommier brief. Interface: Brazilian Portuguese. Developer documentation: English. Business timezone: `America/Fortaleza`.
 

@@ -18,6 +18,8 @@ export interface AuthRoutesOptions {
   service?: AuthService;
   origin: string;
   apiHost: string;
+  /** Hosted deployments cannot reach loopback; the installation secret still gates setup. */
+  remoteSetup?: boolean;
 }
 const COOKIE = 'pommier_session';
 export async function requireAccess(
@@ -70,7 +72,7 @@ export async function registerAuthRoutes(app: FastifyInstance, options: AuthRout
 
   app.get('/auth/state', async () => service().state());
   app.post('/auth/setup', { bodyLimit: 16384 }, async (request) => {
-    if (!isLoopback(request.ip))
+    if (!options.remoteSetup && !isLoopback(request.ip))
       throw new AppError(
         403,
         'SETUP_LOCAL_ONLY',

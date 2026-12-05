@@ -39,7 +39,9 @@
     "db:generate": "prisma generate",
     "db:validate": "prisma validate",
     "db:migrate": "prisma migrate deploy",
-    "db:migrate:test": "node --env-file-if-exists=.env scripts/migrate-test.mjs"
+    "db:migrate:test": "node --env-file-if-exists=.env scripts/migrate-test.mjs",
+    "customers:import": "node --import tsx scripts/import-customers.ts",
+    "vercel-build": "prisma generate && prisma migrate deploy && npm run build -w @pommier/shared && npm run build -w @pommier/api && npm run build -w @pommier/web"
   },
   "devDependencies": {
     "@axe-core/playwright": "4.14.0",

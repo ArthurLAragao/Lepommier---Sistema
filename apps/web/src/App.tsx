@@ -10,8 +10,6 @@ import {
   FileBarChart2,
   FlaskConical,
   Home,
-  Leaf,
-  LockKeyhole,
   Menu,
   Package,
   PanelLeftClose,
@@ -24,7 +22,6 @@ import {
   Store,
   Users,
   Wallet,
-  WifiOff,
   X,
   type LucideIcon,
 } from 'lucide-react';
@@ -65,6 +62,8 @@ import {
   Table,
   Toast,
 } from './components/ui.js';
+import { AppleMark, Wordmark } from './components/brand.js';
+import { greeting } from './components/greeting.js';
 
 const icons: Record<ModuleId, LucideIcon> = {
   overview: Home,
@@ -202,6 +201,26 @@ export default function App({
     requestAnimationFrame(() => headingRef.current?.focus());
   }
 
+  const visibleModules = modules.filter(
+    (module) =>
+      module.id !== 'settings' &&
+      (module.id !== 'customers' || hasPermission(current.user.role, 'customers.read')) &&
+      (module.id !== 'production' || hasPermission(current.user.role, 'production.manage')) &&
+      (!['sales', 'orders'].includes(module.id) ||
+        hasPermission(current.user.role, 'orders.read')) &&
+      (module.id !== 'cash' || hasPermission(current.user.role, 'cash.current')) &&
+      (module.id !== 'reports' ||
+        hasPermission(current.user.role, 'reports.financial') ||
+        hasPermission(current.user.role, 'reports.stock')),
+  );
+  const quickIds: ModuleId[] = ['sales', 'orders', 'customers', 'cash'];
+  const quickModules = quickIds
+    .map((id) => visibleModules.find((module) => module.id === id))
+    .filter((module): module is (typeof modules)[number] => Boolean(module));
+  const bottomModules = (['overview', 'sales', 'orders', 'customers'] as ModuleId[])
+    .map((id) => visibleModules.find((module) => module.id === id))
+    .filter((module): module is (typeof modules)[number] => Boolean(module));
+  const firstName = current.user.displayName.trim().split(/\s+/)[0] ?? '';
   const currentModule = modules.find((module) => module.id === active) ?? modules[0];
   const databaseReady = status?.database.status === 'ready';
   const connectionLabel = error
@@ -227,9 +246,8 @@ export default function App({
       )}
       <aside className={`sidebar ${mobileNav ? 'sidebar-open' : ''}`} aria-label="Menu da loja">
         <div className="brand">
-          <span className="wordmark">
-            Le Pommier<span className="wordmark-period">.</span>
-          </span>
+          <AppleMark size={38} />
+          <Wordmark compact />
           <span className="brand-subtitle">GESTÃO DA LOJA</span>
         </div>
         <Button
@@ -246,48 +264,31 @@ export default function App({
           </span>
           <div>
             <strong>Minha loja</strong>
-            <span>Ambiente local</span>
+            <span>Tortas de maçã desde 2006</span>
           </div>
           <span className="workspace-dot" aria-hidden="true" />
         </div>
         <p className="nav-label">DIA A DIA</p>
         <nav aria-label="Navegação principal">
           <ul className="nav-list">
-            {modules
-              .filter(
-                (module) =>
-                  module.id !== 'settings' &&
-                  (module.id !== 'customers' ||
-                    hasPermission(current.user.role, 'customers.read')) &&
-                  (module.id !== 'production' ||
-                    hasPermission(current.user.role, 'production.manage')) &&
-                  (!['sales', 'orders'].includes(module.id) ||
-                    hasPermission(current.user.role, 'orders.read')) &&
-                  (module.id !== 'cash' || hasPermission(current.user.role, 'cash.current')) &&
-                  (module.id !== 'reports' ||
-                    hasPermission(current.user.role, 'reports.financial') ||
-                    hasPermission(current.user.role, 'reports.stock')),
-              )
-              .map((module) => {
-                const Icon = icons[module.id];
-                return (
-                  <li key={module.id}>
-                    <button
-                      type="button"
-                      className={`nav-item ${active === module.id ? 'nav-active' : ''}`}
-                      aria-current={active === module.id ? 'page' : undefined}
-                      onClick={() => navigate(module.id)}
-                    >
-                      <Icon size={19} strokeWidth={1.65} aria-hidden="true" />
-                      <span>{module.label}</span>
-                      {!module.available && <span className="nav-upcoming">Em breve</span>}
-                      {active === module.id && (
-                        <span className="nav-active-dot" aria-hidden="true" />
-                      )}
-                    </button>
-                  </li>
-                );
-              })}
+            {visibleModules.map((module) => {
+              const Icon = icons[module.id];
+              return (
+                <li key={module.id}>
+                  <button
+                    type="button"
+                    className={`nav-item ${active === module.id ? 'nav-active' : ''}`}
+                    aria-current={active === module.id ? 'page' : undefined}
+                    onClick={() => navigate(module.id)}
+                  >
+                    <Icon size={19} strokeWidth={1.65} aria-hidden="true" />
+                    <span>{module.label}</span>
+                    {!module.available && <span className="nav-upcoming">Em breve</span>}
+                    {active === module.id && <span className="nav-active-dot" aria-hidden="true" />}
+                  </button>
+                </li>
+              );
+            })}
           </ul>
         </nav>
         <div className="sidebar-bottom">
@@ -300,17 +301,11 @@ export default function App({
             <Settings size={19} strokeWidth={1.65} />
             <span>Configurações</span>
           </button>
-          <div className="sidebar-note">
-            <WifiOff size={16} aria-hidden="true" />
-            <span>
-              Pensado para funcionar
-              <br />
-              <strong>sem depender da internet.</strong>
-            </span>
+          <div className="sidebar-arch">
+            <strong>Cultivando receitas</strong>
+            que viram memórias.
+            <small>VERSÃO {APP_VERSION}</small>
           </div>
-          <span className="sidebar-version">
-            VERSÃO {APP_VERSION} <span>·</span> BASE INICIAL
-          </span>
         </div>
       </aside>
       <div className="app-main">
@@ -352,8 +347,8 @@ export default function App({
               </p>
             </Dialog>
             <span className="setup-label">
-              <span className="setup-avatar">
-                <LockKeyhole size={15} />
+              <span className="setup-avatar" aria-hidden="true">
+                {current.user.displayName.trim().charAt(0).toLocaleUpperCase('pt-BR') || 'L'}
               </span>
               <span>
                 <strong>{current.user.displayName}</strong>
@@ -366,28 +361,66 @@ export default function App({
           </div>
         </header>
         <main id="main-content" tabIndex={-1}>
-          <div className="page-heading">
-            <div>
-              <h1 ref={headingRef} tabIndex={-1}>
-                {currentModule.label}
-              </h1>
-              <p className="page-description">
-                {active === 'overview'
-                  ? 'Um lugar para cuidar da rotina e acompanhar sua loja.'
-                  : currentModule.description}
-              </p>
+          {active === 'overview' ? (
+            <section className="welcome-hero" key="overview-hero">
+              <div>
+                <h1 className="welcome-kicker" ref={headingRef} tabIndex={-1}>
+                  Visão geral
+                </h1>
+                <p className="welcome-title">
+                  {greeting()}
+                  {firstName ? (
+                    <>
+                      , <em>{firstName}</em>
+                    </>
+                  ) : null}
+                </p>
+                <p className="welcome-sub">
+                  {status ? `Hoje é ${formatBusinessDate(status.businessDate)}. ` : ''}
+                  Aqui está o resumo da loja. Escolha um atalho para começar.
+                </p>
+                <div className="quick-actions">
+                  {quickModules.map((module) => {
+                    const Icon = icons[module.id];
+                    return (
+                      <Button
+                        key={module.id}
+                        variant="secondary"
+                        onClick={() => navigate(module.id)}
+                      >
+                        <Icon size={18} aria-hidden="true" />
+                        {module.label}
+                      </Button>
+                    );
+                  })}
+                  <Button variant="secondary" busy={busy} onClick={() => startRefresh(true)}>
+                    <RefreshCw size={16} aria-hidden="true" />
+                    Verificar conexão
+                  </Button>
+                </div>
+              </div>
+              <AppleMark size={132} />
+            </section>
+          ) : (
+            <div className="page-heading" key={`${active}-heading`}>
+              <div>
+                <h1 ref={headingRef} tabIndex={-1}>
+                  {currentModule.label}
+                </h1>
+                <p className="page-description">{currentModule.description}</p>
+              </div>
+              <div className="page-heading-action">
+                {currentModule.available ? (
+                  <Button variant="secondary" busy={busy} onClick={() => startRefresh(true)}>
+                    <RefreshCw size={16} aria-hidden="true" />
+                    Verificar conexão
+                  </Button>
+                ) : (
+                  <Badge tone="warning">Ainda não disponível</Badge>
+                )}
+              </div>
             </div>
-            <div className="page-heading-action">
-              {currentModule.available ? (
-                <Button variant="secondary" busy={busy} onClick={() => startRefresh(true)}>
-                  <RefreshCw size={16} aria-hidden="true" />
-                  Verificar conexão
-                </Button>
-              ) : (
-                <Badge tone="warning">Ainda não disponível</Badge>
-              )}
-            </div>
-          </div>
+          )}
 
           {error && (
             <ErrorState
@@ -401,66 +434,69 @@ export default function App({
             />
           )}
 
-          {active === 'customers' ? (
-            hasPermission(current.user.role, 'customers.read') ? (
-              <Customers current={current} />
+          <div className="page-enter" key={route + active}>
+            {active === 'customers' ? (
+              hasPermission(current.user.role, 'customers.read') ? (
+                <Customers current={current} />
+              ) : (
+                <EmptyState
+                  title="Acesso restrito"
+                  description="Seu perfil não tem acesso ao cadastro de clientes."
+                />
+              )
+            ) : active === 'products' ? (
+              <Catalog current={current} />
+            ) : active === 'sales' || active === 'orders' ? (
+              hasPermission(current.user.role, 'orders.read') ? (
+                <Orders current={current} sales={active === 'sales'} />
+              ) : (
+                <EmptyState
+                  title="Acesso restrito"
+                  description="Seu perfil não acessa vendas, pedidos ou pagamentos."
+                />
+              )
+            ) : active === 'cash' ? (
+              hasPermission(current.user.role, 'cash.current') ? (
+                <Cash current={current} />
+              ) : (
+                <EmptyState
+                  title="Acesso restrito"
+                  description="Seu perfil não tem acesso ao caixa ou informações financeiras."
+                />
+              )
+            ) : active === 'inventory' ? (
+              <Inventory current={current} />
+            ) : active === 'production' ? (
+              hasPermission(current.user.role, 'production.manage') ? (
+                <Production current={current} />
+              ) : (
+                <EmptyState
+                  title="Acesso restrito"
+                  description="Seu perfil não administra produção."
+                />
+              )
+            ) : active === 'overview' ? (
+              <Dashboard current={current} today={status?.businessDate ?? null} />
+            ) : active === 'reports' ? (
+              <Reports key={route} current={current} today={status?.businessDate ?? null} />
+            ) : active === 'settings' ? (
+              <>
+                <AccountSettings
+                  current={current}
+                  onRefreshCurrent={onRefreshCurrent}
+                  onPasswordChanged={onPasswordChanged}
+                />
+                <SettingsPage status={status} busy={busy} connectionLabel={connectionLabel} />
+              </>
             ) : (
-              <EmptyState
-                title="Acesso restrito"
-                description="Seu perfil não tem acesso ao cadastro de clientes."
-              />
-            )
-          ) : active === 'products' ? (
-            <Catalog current={current} />
-          ) : active === 'sales' || active === 'orders' ? (
-            hasPermission(current.user.role, 'orders.read') ? (
-              <Orders current={current} sales={active === 'sales'} />
-            ) : (
-              <EmptyState
-                title="Acesso restrito"
-                description="Seu perfil não acessa vendas, pedidos ou pagamentos."
-              />
-            )
-          ) : active === 'cash' ? (
-            hasPermission(current.user.role, 'cash.current') ? (
-              <Cash current={current} />
-            ) : (
-              <EmptyState
-                title="Acesso restrito"
-                description="Seu perfil não tem acesso ao caixa ou informações financeiras."
-              />
-            )
-          ) : active === 'inventory' ? (
-            <Inventory current={current} />
-          ) : active === 'production' ? (
-            hasPermission(current.user.role, 'production.manage') ? (
-              <Production current={current} />
-            ) : (
-              <EmptyState
-                title="Acesso restrito"
-                description="Seu perfil não administra produção."
-              />
-            )
-          ) : active === 'overview' ? (
-            <Dashboard current={current} today={status?.businessDate ?? null} />
-          ) : active === 'reports' ? (
-            <Reports key={route} current={current} today={status?.businessDate ?? null} />
-          ) : active === 'settings' ? (
-            <>
-              <AccountSettings
-                current={current}
-                onRefreshCurrent={onRefreshCurrent}
-                onPasswordChanged={onPasswordChanged}
-              />
-              <SettingsPage status={status} busy={busy} connectionLabel={connectionLabel} />
-            </>
-          ) : (
-            <UnavailablePage module={currentModule} onSettings={() => navigate('settings')} />
-          )}
+              <UnavailablePage module={currentModule} onSettings={() => navigate('settings')} />
+            )}
+          </div>
 
           <footer className="page-footer">
             <span>
-              Le Pommier <span>·</span> Gestão feita com cuidado
+              <AppleMark size={16} />
+              Le Pommier <span>·</span> Tradição em tortas de maçã desde 2006
             </span>
             <span className="connection-status">
               <span
@@ -477,6 +513,30 @@ export default function App({
           </footer>
         </main>
       </div>
+      <nav className="bottom-nav" aria-label="Atalhos do celular">
+        {bottomModules.map((module) => {
+          const Icon = icons[module.id];
+          return (
+            <button
+              key={module.id}
+              type="button"
+              aria-current={active === module.id ? 'page' : undefined}
+              onClick={() => navigate(module.id)}
+            >
+              <span>
+                <Icon size={22} strokeWidth={1.8} aria-hidden="true" />
+              </span>
+              <span>{module.id === 'overview' ? 'Início' : module.label}</span>
+            </button>
+          );
+        })}
+        <button type="button" aria-expanded={mobileNav} onClick={() => setMobileNav(true)}>
+          <span>
+            <Menu size={22} strokeWidth={1.8} aria-hidden="true" />
+          </span>
+          <span>Mais</span>
+        </button>
+      </nav>
       {toast && <Toast message={toast} onDismiss={() => setToast('')} />}
     </div>
   );
@@ -566,20 +626,19 @@ function SettingsPage({
         )}
       </Card>
       <Card className="system-guidance">
-        <Leaf size={25} strokeWidth={1.4} />
-        <h2>Local por princípio</h2>
+        <AppleMark size={34} />
+        <h2>Feito para a rotina da loja</h2>
         <p>
-          A base foi preparada para manter a rotina no computador da loja, sem serviços externos
-          para as operações.
+          O mesmo sistema no computador da loja e no celular, com as informações sempre atualizadas.
         </p>
         <ul>
           <li>
             <Check size={15} />
-            Fontes e recursos locais
+            Computador e celular
           </li>
           <li>
             <Check size={15} />
-            Nenhum envio automático
+            Cada pessoa com seu próprio acesso
           </li>
           <li>
             <Check size={15} />
@@ -587,7 +646,7 @@ function SettingsPage({
           </li>
         </ul>
         <div className="info-note">
-          <p>O computador precisa estar ligado e acordado para que o sistema fique disponível.</p>
+          <p>Guarde seu usuário e sua senha só com você. Ao terminar, toque em “Sair”.</p>
         </div>
       </Card>
       <Card className="module-card">

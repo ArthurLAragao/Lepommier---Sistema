@@ -27,6 +27,8 @@ export interface AppOptions {
   origin?: string;
   apiHost?: string;
   installationSecret?: string;
+  /** Hosted HTTPS deployment behind a trusted platform proxy (Vercel). */
+  hosted?: boolean;
 }
 
 export async function buildApp(options: AppOptions) {
@@ -47,7 +49,8 @@ export async function buildApp(options: AppOptions) {
     genReqId: () => randomUUID(),
     requestIdHeader: false,
     bodyLimit: 1024 * 1024,
-    trustProxy: false,
+    // Only the hosting platform proxy sets X-Forwarded-For; loopback installs trust nothing.
+    trustProxy: options.hosted === true,
     requestTimeout: 10000,
   });
   installErrorHandler(app);
@@ -66,7 +69,8 @@ export async function buildApp(options: AppOptions) {
         upgradeInsecureRequests: null,
       },
     },
-    strictTransportSecurity: false, // Loopback HTTP. Enable HSTS only after an intentional HTTPS/LAN deployment.
+    // Loopback HTTP has no HSTS; the hosted deployment is HTTPS-only.
+    strictTransportSecurity: options.hosted ? { maxAge: 31536000 } : false,
   });
   app.addHook('onSend', async (request, reply) => {
     reply.header('x-request-id', request.id);
@@ -85,6 +89,7 @@ export async function buildApp(options: AppOptions) {
         ...(auth ? { service: auth } : {}),
         origin: options.origin ?? 'http://127.0.0.1:3333',
         apiHost: options.apiHost ?? '127.0.0.1:3333',
+        remoteSetup: options.hosted === true,
       });
       await registerRegistryRoutes(authApp, auth, clock);
       await registerInventoryRoutes(authApp, auth, clock);

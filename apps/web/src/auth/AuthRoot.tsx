@@ -7,6 +7,7 @@ import {
   type CurrentUser,
 } from '@pommier/shared';
 import { Button, Card, ErrorState, Field, Loading } from '../components/ui.js';
+import { AppleMark, Flourish, Wordmark } from '../components/brand.js';
 import FoundationApp from '../App.js';
 import {
   AuthError,
@@ -207,14 +208,22 @@ export default function AuthRoot() {
 function AuthFrame({ children }: { children: React.ReactNode }) {
   return (
     <main className="auth-layout">
-      <div className="auth-brand">
-        <span className="wordmark">Le Pommier.</span>
-        <span className="brand-subtitle">GESTÃO DA LOJA · ACESSO LOCAL</span>
+      <section className="auth-visual" aria-label="Le Pommier">
+        <span className="auth-visual-ring" aria-hidden="true" />
+        <span className="auth-visual-arch" aria-hidden="true" />
+        <AppleMark size={84} />
+        <Wordmark />
+        <span className="brand-subtitle">ESPECIALIDADES GOURMET</span>
+        <Flourish />
+        <blockquote>Cultivando receitas que viram memórias.</blockquote>
+        <p className="auth-since">Tradição em tortas de maçã desde 2006</p>
+      </section>
+      <div className="auth-panel">
+        <Card className="auth-card">{children}</Card>
+        <p className="auth-footer">
+          Acesso protegido por usuário e senha individuais. Funciona no computador e no celular.
+        </p>
       </div>
-      <Card className="auth-card">{children}</Card>
-      <p className="auth-footer">
-        Seus dados ficam no computador da loja. Operações de loja ainda em desenvolvimento.
-      </p>
     </main>
   );
 }
