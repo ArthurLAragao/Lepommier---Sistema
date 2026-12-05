@@ -1,7 +1,6 @@
 import { randomUUID } from 'node:crypto';
 import Fastify from 'fastify';
 import helmet from '@fastify/helmet';
-import fastifyStatic from '@fastify/static';
 import cookie from '@fastify/cookie';
 import { AuthService } from './auth/service.js';
 import { registerAuthRoutes } from './auth/routes.js';
@@ -142,6 +141,8 @@ export async function buildApp(options: AppOptions) {
   });
 
   if (options.webRoot) {
+    // Loaded only for the local production server; the hosted build serves pages from the CDN.
+    const { default: fastifyStatic } = await import('@fastify/static');
     await app.register(fastifyStatic, { root: options.webRoot, index: false });
     app.get('/', (_request, reply) => reply.sendFile('index.html'));
   }
