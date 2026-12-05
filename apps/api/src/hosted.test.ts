@@ -88,3 +88,17 @@ describe('hosted (Vercel) configuration', () => {
     expect(response.json().error.code).toBe('SETUP_LOCAL_ONLY');
   });
 });
+
+describe('Vercel rewrite parameter', () => {
+  it('removes only the path segment appended by the rewrite', async () => {
+    const { stripRewriteParameter } = await import('./hosted.js');
+    expect(stripRewriteParameter('/api/customers?page=1&status=active&path=customers')).toBe(
+      '/api/customers?page=1&status=active',
+    );
+    expect(stripRewriteParameter('/api/orders/abc/items?path=orders%2Fabc%2Fitems')).toBe(
+      '/api/orders/abc/items',
+    );
+    expect(stripRewriteParameter('/api/health/live')).toBe('/api/health/live');
+    expect(stripRewriteParameter('/api/customers?path=other')).toBe('/api/customers?path=other');
+  });
+});

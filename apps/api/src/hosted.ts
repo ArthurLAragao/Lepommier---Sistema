@@ -51,7 +51,23 @@ async function create(): Promise<FastifyInstance> {
   return app;
 }
 
+/**
+ * The vercel.json rewrite `/api/:path*` appends its captured segment as a `path` query
+ * parameter. Strict query schemas reject unknown keys, so remove exactly that parameter
+ * (and only when it equals the request's own path after /api/) before routing.
+ */
+export function stripRewriteParameter(rawUrl: string): string {
+  const url = new URL(rawUrl, 'http://internal');
+  const captured = url.pathname.replace(/^\/api\/?/, '');
+  const values = url.searchParams.getAll('path');
+  if (!values.length || !values.every((value) => value === captured || value === '')) return rawUrl;
+  url.searchParams.delete('path');
+  const query = url.searchParams.toString();
+  return `${url.pathname}${query ? `?${query}` : ''}`;
+}
+
 export async function hostedHandler(request: IncomingMessage, response: ServerResponse) {
+  if (request.url) request.url = stripRewriteParameter(request.url);
   try {
     instance ??= create();
     const app = await instance;

@@ -1415,3 +1415,22 @@ h2,
     max-width: 52vw;
   }
 }
+
+/* Filter bars: every control sits on one baseline, whether its label is visible or not. */
+.registry-filters {
+  align-items: end;
+}
+.filter label,
+.filter > span,
+.registry-filters .field label,
+.report-filters .field label {
+  font-size: 14px;
+  font-weight: 600;
+  color: var(--pm-ink);
+}
+.registry-filters .search,
+.registry-filters .field input,
+.registry-filters .filter select {
+  min-height: 48px;
+  width: 100%;
+}
