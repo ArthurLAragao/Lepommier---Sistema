@@ -246,8 +246,7 @@ export default function App({
       )}
       <aside className={`sidebar ${mobileNav ? 'sidebar-open' : ''}`} aria-label="Menu da loja">
         <div className="brand">
-          <AppleMark size={38} />
-          <Wordmark compact />
+          <Wordmark variant="full" />
           <span className="brand-subtitle">GESTÃO DA LOJA</span>
         </div>
         <Button
@@ -495,8 +494,7 @@ export default function App({
 
           <footer className="page-footer">
             <span>
-              <AppleMark size={16} />
-              Le Pommier <span>·</span> Tradição em tortas de maçã desde 2006
+              <Wordmark /> <span>·</span> Tradição em tortas de maçã desde 2006
             </span>
             <span className="connection-status">
               <span

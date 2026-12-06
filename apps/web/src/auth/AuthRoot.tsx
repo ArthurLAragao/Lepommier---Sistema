@@ -7,7 +7,7 @@ import {
   type CurrentUser,
 } from '@pommier/shared';
 import { Button, Card, ErrorState, Field, Loading } from '../components/ui.js';
-import { AppleMark, Flourish, Wordmark } from '../components/brand.js';
+import { Flourish, Wordmark } from '../components/brand.js';
 import FoundationApp from '../App.js';
 import {
   AuthError,
@@ -211,9 +211,7 @@ function AuthFrame({ children }: { children: React.ReactNode }) {
       <section className="auth-visual" aria-label="Le Pommier">
         <span className="auth-visual-ring" aria-hidden="true" />
         <span className="auth-visual-arch" aria-hidden="true" />
-        <AppleMark size={84} />
-        <Wordmark />
-        <span className="brand-subtitle">ESPECIALIDADES GOURMET</span>
+        <Wordmark variant="ivory" />
         <Flourish />
         <blockquote>Cultivando receitas que viram memórias.</blockquote>
         <p className="auth-since">Tradição em tortas de maçã desde 2006</p>

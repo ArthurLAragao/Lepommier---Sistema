@@ -1434,3 +1434,28 @@ h2,
   min-height: 48px;
   width: 100%;
 }
+
+.brand-wordmark {
+  display: block;
+  max-width: 100%;
+  height: auto;
+}
+
+.brand .brand-wordmark {
+  width: min(100%, 168px);
+}
+
+.auth-visual .brand-wordmark {
+  width: min(100%, 264px);
+  margin-block: 8px 12px;
+}
+
+.page-footer .brand-wordmark {
+  display: inline-block;
+  width: 95px;
+  vertical-align: -2px;
+}
+
+.apple-mark {
+  object-fit: contain;
+}
