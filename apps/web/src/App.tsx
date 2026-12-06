@@ -62,7 +62,7 @@ import {
   Table,
   Toast,
 } from './components/ui.js';
-import { AppleMark, Wordmark } from './components/brand.js';
+import { BrandMonogram, Wordmark } from './components/brand.js';
 import { greeting } from './components/greeting.js';
 
 const icons: Record<ModuleId, LucideIcon> = {
@@ -398,7 +398,7 @@ export default function App({
                   </Button>
                 </div>
               </div>
-              <AppleMark size={132} />
+              <BrandMonogram size={112} ivory />
             </section>
           ) : (
             <div className="page-heading" key={`${active}-heading`}>
@@ -624,7 +624,7 @@ function SettingsPage({
         )}
       </Card>
       <Card className="system-guidance">
-        <AppleMark size={34} />
+        <BrandMonogram size={34} />
         <h2>Feito para a rotina da loja</h2>
         <p>
           O mesmo sistema no computador da loja e no celular, com as informações sempre atualizadas.

@@ -1446,8 +1446,8 @@ h2,
 }
 
 .auth-visual .brand-wordmark {
-  width: min(100%, 264px);
-  margin-block: 8px 12px;
+  width: min(100%, 310px);
+  margin-block: -10px -12px;
 }
 
 .page-footer .brand-wordmark {

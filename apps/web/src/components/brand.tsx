@@ -1,8 +1,8 @@
-export function AppleMark({ size = 40 }: { size?: number }) {
+export function BrandMonogram({ size = 40, ivory = false }: { size?: number; ivory?: boolean }) {
   return (
     <img
       className="apple-mark"
-      src="/brand/apples.png"
+      src={ivory ? '/brand/monogram-ivory.png' : '/brand/monogram.png'}
       width={size}
       height={size}
       alt=""
@@ -40,8 +40,8 @@ export function Wordmark({ variant = 'compact' }: { variant?: 'compact' | 'full'
     <img
       className={`brand-wordmark brand-wordmark-${variant}`}
       src={`/brand/${file}.png`}
-      width={145}
-      height={variant === 'compact' ? 23 : 55}
+      width={470}
+      height={variant === 'compact' ? 79 : 272}
       alt={variant === 'compact' ? 'Le Pommier' : 'Le Pommier · Especialidades Gourmet'}
     />
   );
