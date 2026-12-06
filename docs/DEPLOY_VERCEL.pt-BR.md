@@ -98,8 +98,28 @@ node --env-file=C:\LePommier-private\vercel.env --import tsx scripts/import-cust
   alteração e aparece no relatório.
 - A saída mostra só números de linha e contagens, nunca nomes, telefones ou documentos.
 
-Quando chegar a lista de produtos, ela pode ser cadastrada pela tela **Produtos** ou por um
-script equivalente.
+## 4b. Cadastrar o catálogo de produtos
+
+O catálogo dos cardápios (Geral, Salgados e Congelados) fica em
+`data/private/catalogo-le-pommier.csv`. O script cria uma categoria numerada para cada seção do
+cardápio (`01 · Tortas de frutas` … `15 · Congelados`). Cada tamanho vira um produto próprio,
+porque tem preço próprio. O código tem 4 dígitos: categoria + posição (`0105` = Torta de maçã
+Média, `1531` = Vatapá congelado 1000 g). Assim, ordenar por código segue a ordem do cardápio.
+
+```powershell
+npm run catalog:import -- data/private/catalogo-le-pommier.csv --owner USUARIO_DA_PROPRIETARIA
+npm run catalog:import -- data/private/catalogo-le-pommier.csv --owner USUARIO_DA_PROPRIETARIA --apply
+```
+
+(Com `DATABASE_URL` apontando para o banco certo, como na importação de clientes.)
+
+- Valida tudo com as mesmas regras da tela **Produtos** antes de gravar. Tudo é gravado em uma
+  única transação, com eventos de auditoria em nome da proprietária.
+- Rodar de novo não duplica: categorias com o mesmo nome são reaproveitadas e códigos que já
+  existem ficam sem alteração.
+- Bebidas entram como "Comprado pronto"; o resto como "Produzido". Congelados recebem
+  "Manter congelado." em conservação. Os sabores e o "por quilo" vão na descrição.
+- O estoque não é criado pelo script: as quantidades iniciais entram pela tela **Estoque**.
 
 ## 5. No celular da sua avó
 
